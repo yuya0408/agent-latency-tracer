@@ -36,12 +36,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/setup-python@v5
+      - uses: astral-sh/setup-uv@v10
         with:
+          version: "0.13.12"
           python-version: "3.14"
 
-      # aws: botocore for test_memory's Stubber (no AWS calls). rds: psycopg for
-      # test_pgvector_pool.
-      - run: pip install -e ".[dev,aws,rds]"
+      # The versions in uv.lock. aws: botocore for test_memory's Stubber (no AWS
+      # calls). rds: psycopg for test_pgvector_pool.
+      - run: uv sync --locked --extra dev --extra aws --extra rds
 
-      - run: python -m pytest -q -rs
+      - run: uv run --no-sync python -m pytest -q -rs

@@ -629,7 +629,8 @@ flowchart LR
   Python 3.13/Windowsでprebuilt wheelが無かったため`faiss`を使った。全件走査はコーパスの大きさにほぼ比例
   (約8MBで1ms)。128次元×50万件・1回の検索でサブクエリ25回は、遅さが見えるよう逆算した値。HNSWの
   `efSearch`がfaissの既定値16だと、約1%のクエリでrecallが0になった(64で解消)
-- venv: WSLの`~/.venvs/agent-latency-tracer`(Python 3.14.4、faiss 1.15.1。2026-10-06作成、全テスト通過)。
+- venv: WSLの`~/.venvs/agent-latency-tracer`(Python 3.14.4)。依存は`uv.lock`の版で、`UV_PROJECT_ENVIRONMENT=~/.venvs/agent-latency-tracer uv sync --extra dev`で入れる
+  (リポジトリは`/mnt/c`にあるので、venvはWSLのホーム側に置く)。
   Windows側の`.venv/Scripts/python.exe`(3.13)はfaissが読み込めないため、faissを使わない作業にだけ使える
 - 2026-10-06時点で、このPCではWindowsのスマートアプリコントロールがfaissのDLLの読み込みを止める。faissを読み込む
   テスト(`test_retrieval.py`・`test_mcp.py`)とMCPサーバは、Windows側では動かない(10-04までは動いていた)。対処は手元の

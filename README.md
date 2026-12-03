@@ -167,7 +167,7 @@ flowchart LR
 AWSを使わずに、MCPサーバとエージェントを手元で動かせる(検索は遅れを見るための合成ベクトルのfaissで、質問と関係ない条が返る。トレースはJaegerで見る)。
 
 ```bash
-# Linux(WindowsではWSL)で。venvは ~/.venvs/agent-latency-tracer に作り、pip install -e ".[dev]"(テストは pytest)
+# Linux(WindowsではWSL)で。依存はuv.lockの版で入れる: UV_PROJECT_ENVIRONMENT=~/.venvs/agent-latency-tracer uv sync --extra dev(テストは pytest)
 docker run -d --rm --name jaeger -p 16686:16686 -p 4318:4318 cr.jaegertracing.io/jaegertracing/jaeger:2.22.0
 # ターミナル1: MCPサーバ(127.0.0.1:8000/mcp)。落とし穴を入れるなら PITFALLS=2 などを付ける
 ~/.venvs/agent-latency-tracer/bin/python -m system.mcp_server

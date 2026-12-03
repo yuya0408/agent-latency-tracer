@@ -2,13 +2,17 @@
 # sends HTTP invocations to port 8080.
 #   docker buildx build --platform linux/arm64 -f Dockerfile.agent -t agent-latency-tracer/agent .
 FROM python:3.14-slim
+# uv installs exactly the versions in uv.lock, so rebuilding the image does not
+# change them. Python comes from this image, not from uv.
+COPY --from=ghcr.io/astral-sh/uv:0.13.12 /uv /usr/local/bin/uv
+ENV UV_COMPILE_BYTECODE=1     UV_PYTHON_DOWNLOADS=never     PATH="/app/.venv/bin:$PATH"
 
 WORKDIR /app
-COPY pyproject.toml ./
+COPY pyproject.toml uv.lock ./
 COPY system/ system/
 COPY tracing/ tracing/
 # aws: SigV4 to the MCP server's Runtime, and sending spans to CloudWatch.
-RUN pip install --no-cache-dir ".[aws]"
+RUN uv sync --locked --no-editable --no-cache --extra aws
 
 ENV AGENT_SERVER_HOST=0.0.0.0 \
     TRACE_TO=cloudwatch
