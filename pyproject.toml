@@ -2,7 +2,7 @@
 name = "agent-latency-tracer"
 version = "0.1.0"
 description = "Reproducing common latency pitfalls in an LLM agent (self-hosted LLM, MCP tools, RAG) and finding what instrumentation tells them apart."
-requires-python = ">=3.11"
+requires-python = ">=3.14"
 dependencies = [
     "opentelemetry-api>=1.27",
     "opentelemetry-sdk>=1.27",
